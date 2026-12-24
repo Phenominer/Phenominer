@@ -1,65 +1,101 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:1a1a2e,100:16213e&height=170&section=header&text=Akshat%20Pandey&fontSize=48&fontColor=58a6ff&fontAlignY=40&desc=AI%20Engineering%20%7C%20Backend%20Systems%20%7C%20Computer%20Vision&descSize=17&descAlignY=65" alt="Akshat Pandey — AI Engineering, Backend Systems and Computer Vision" width="100%" />
+<img src="https://raw.githubusercontent.com/Phenominer/Phenominer/master/portfolio-header.svg" alt="Akshat Pandey — AI engineering, backend systems and computer vision" width="100%" />
 
-**B.Tech Computer Science (AI) · GL Bajaj · Co-founder at Vibeesta**
-
-[LeetCode](https://leetcode.com/u/PHENOMINER/) · [Vibeesta](https://vibeesta.com/) · [College feature](https://blog.glbitm.org/gl-bajaj-students-built-vibeesta-startup/)
+[![Vibeesta](https://img.shields.io/badge/Vibeesta-Live%20Product-0f766e?style=for-the-badge)](https://vibeesta.com/) [![Case Study](https://img.shields.io/badge/Engineering-Case%20Study-2563eb?style=for-the-badge)](https://github.com/Phenominer/vibeesta-case-study) [![LeetCode](https://img.shields.io/badge/LeetCode-Practice-F59E0B?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/PHENOMINER/)
 
 </div>
 
-## 🚀 Selected engineering work
+## 01 / Flagship engineering projects
 
-| Project | Engineering focus | Evidence |
-| :--- | :--- | :--- |
-| **Vibeesta** | Campus social product; full-stack mobile engineering, real-time systems and applied computer vision. | [Engineering case study](https://github.com/Phenominer/vibeesta-case-study) · [Android](https://play.google.com/store/apps/details?id=com.vibeesta.app) · [iOS](https://apps.apple.com/in/app/vibeesta/id6761893909) |
-| **CogniForge** | Self-hosted AI engineering platform in development: model gateways, governance, retrieval and evaluations. | [Prototype and scope](https://github.com/Phenominer/cogniforge) |
-| **IBVAP** | Computer-vision analytics prototype; Python, OpenCV and edge inference. | Private repository |
-| **DocSphere** | Student project exploring semantic retrieval, graph context and retrieval optimization. | Private repository |
+### Vibeesta · Released campus social platform
 
-### Vibeesta — building for real users
+**Co-founder | Flutter, Node.js, PostgreSQL, Redis/Valkey, Socket.IO, Python, OpenCV, Docker**
 
-- Co-founded a campus social platform released on Android and iOS.
-- Worked across Flutter mobile development, backend architecture, asynchronous processing and real-time messaging.
-- Applied computer vision and OCR to student verification.
-- **1K+ Android downloads** (December 2026 public store band); team's two college-level ideathon wins and launch documented by [GL Bajaj](https://blog.glbitm.org/gl-bajaj-students-built-vibeesta-startup/).
+<table><tr><td width="33%"><b>Released</b><br/>Android and iOS</td><td width="33%"><b>1K+ downloads</b><br/>Public Android band, Dec 2026</td><td width="33%"><b>Two ideathon wins</b><br/>College-reported team result</td></tr></table>
 
-[Read the engineering case study →](https://github.com/Phenominer/vibeesta-case-study)
+[Android](https://play.google.com/store/apps/details?id=com.vibeesta.app) · [iOS](https://apps.apple.com/in/app/vibeesta/id6761893909) · [GL Bajaj feature](https://blog.glbitm.org/gl-bajaj-students-built-vibeesta-startup/) · **[Engineering case study →](https://github.com/Phenominer/vibeesta-case-study)**
 
-### CogniForge — AI engineering beyond the model call
+**Component-level engineering overview** (conceptual, not production topology):
 
-A learning and engineering project exploring how organizations can operate AI workflows with appropriate controls and evaluation. The published local prototype demonstrates selected capabilities using deterministic mock outputs; live provider integration and production deployment are future work.
+```mermaid
+flowchart LR
+    A[Flutter client] --> B[Node.js application layer]
+    B --> C[(Data and cache)]
+    B --> D[Async processing]
+    B <--> E[Realtime communication]
+    D --> F[Media and computer vision services]
+```
 
-[Explore CogniForge →](https://github.com/Phenominer/cogniforge)
+| Layer | Technologies | Engineering focus |
+| --- | --- | --- |
+| Client | Flutter, Dart | State, network interactions and usability |
+| Services | Node.js, Express, Python | API contracts and work separation |
+| Data | PostgreSQL, Redis/Valkey | Persistence and responsive reads |
+| AI/CV | OpenCV, OCR | Image quality, recognition and evaluation |
+| Operations | Docker, GitHub Actions | Repeatable deployment and testing |
 
-## 🛠️ Open source
+The diagrams intentionally abstract internal paths, rules, schemas and operational parameters. The repositories remain private.
 
-- [DevTrack PR #5275](https://github.com/Priyanshu-byte-coder/devtrack/pull/5275): regression-tested correction for numeric claims in an offline AI summary evaluator. AI-assisted; submitted for maintainer review.
+---
 
-## Technical focus
+### CogniForge · Self-hosted AI engineering platform
+
+**Major project in development | Python, FastAPI, SQLite, retrieval, AI evaluation**
+
+The objective is to help organizations operate AI workflows with control, observability and repeatable evaluation. The public repository is a bounded offline prototype, not a production deployment or completed commercial platform.
+
+```mermaid
+flowchart LR
+    U[Application] --> G[Local gateway]
+    G --> P[Policy / context checks]
+    P --> M[Mock model adapter]
+    M --> E[Evaluation records]
+    E --> R[Local operator report]
+```
+
+- Local gateway and explicit authorization boundaries.
+- Deterministic retrieval/context accounting and evaluation comparison.
+- Regression tests, documented implementation scope and known limitations.
+
+**[Prototype, architecture and execution notes →](https://github.com/Phenominer/cogniforge)**
+
+---
+
+### IBVAP · Computer vision prototype
+
+**Python · OpenCV · PyTorch · image processing · CPU-first inference**
+
+A private computer-vision analytics project exploring efficient image/video processing and inference. My focus is the engineering of the pipeline, performance measurement and reliable evaluation. Internal implementation and operational specifics are not published.
+
+### DocSphere · Intelligent document retrieval
+
+**Python · FAISS · Neo4j · PyTorch · RAG**
+
+A student project exploring semantic document retrieval, graph context and retrieval optimization. Private implementation.
+
+## 02 / Open-source engineering
+
+| Contribution | Scope | Status |
+| --- | --- | --- |
+| [DevTrack PR #5275](https://github.com/Priyanshu-byte-coder/devtrack/pull/5275) | Offline LLM-summary numerical claim evaluation; regression tests | Open, awaiting review; AI-assisted |
+
+## 03 / Technical stack
 
 <div align="center">
-<img src="https://skillicons.dev/icons?i=python,java,js,ts,flutter,nodejs,express,fastapi,postgres,redis,pytorch,opencv,docker,githubactions&theme=dark&perline=7" alt="Selected engineering technologies" />
+<img src="https://skillicons.dev/icons?i=python,java,js,ts,flutter,nodejs,express,fastapi,postgres,redis,pytorch,opencv,docker,githubactions&theme=dark&perline=7" alt="Technical stack" />
 </div>
 
-| Area | Technologies and concepts |
-| :--- | :--- |
-| Programming | Python · Java · JavaScript · TypeScript · SQL |
-| AI engineering | RAG · embeddings · evaluation · model gateways · PyTorch · FAISS |
-| Computer vision | OpenCV · image preprocessing · OCR · edge inference |
-| Backend | Node.js · Express · FastAPI · REST APIs · WebSockets · asynchronous queues |
-| Data and infrastructure | PostgreSQL · Redis/Valkey · MongoDB · Neo4j · Docker · GitHub Actions |
-| Mobile | Flutter · Dart |
-| Algorithms | Dynamic programming · graphs · data structures · competitive programming |
+| Domain | Focus |
+| --- | --- |
+| AI engineering | RAG, embeddings, evaluation, model gateways, PyTorch, FAISS |
+| Computer vision | OCR, OpenCV, image preprocessing, edge inference |
+| Backend | REST APIs, asynchronous work, real-time communication, relational databases |
+| Engineering quality | Testing, reproducible benchmarks, CI/CD, failure analysis |
+| DSA | Java, dynamic programming, graphs, data structures and competitive programming |
 
-## What I'm learning
+## 04 / How I approach engineering
 
-Reliable AI systems, model evaluation, system design and the trade-offs behind software that can be tested and maintained. I focus on reproducible work and being able to explain the engineering decisions behind it.
+**Define the problem → choose the architecture → implement → test → measure → explain the trade-offs.**
 
-<div align="center">
-
-**Build · Benchmark · Debug · Improve**
-
-<img src="https://github-readme-stats.vercel.app/api?username=Phenominer&show_icons=true&theme=github_dark_dimmed&hide_border=true" alt="GitHub activity summary" height="155" />
-
-</div>
+I want to build AI and backend systems that are reliable, understandable and practical to operate. I keep public claims tied to evidence; private product logic stays private.
