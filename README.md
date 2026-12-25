@@ -6,6 +6,8 @@
 
 </div>
 
+**Technical walkthroughs:** [Vibeesta architecture and engineering pathways](https://github.com/Phenominer/vibeesta-case-study#2-engineering-pathways) · [CogniForge deterministic evaluation demo](https://github.com/Phenominer/cogniforge/blob/main/docs/durable_evaluation.md)
+
 ## 01 / Flagship engineering projects
 
 ### Vibeesta · Released campus social platform
@@ -45,20 +47,34 @@ The diagrams intentionally abstract internal paths, rules, schemas and operation
 
 The objective is to help organizations operate AI workflows with control, observability and repeatable evaluation. The public repository is a bounded offline prototype, not a production deployment or completed commercial platform.
 
+**Local gateway (simulated inference)**
+
 ```mermaid
 flowchart LR
     U[Application] --> G[Local gateway]
-    G --> P[Policy / context checks]
+    G --> P[Authorization and context checks]
     P --> M[Mock model adapter]
-    M --> E[Evaluation records]
-    E --> R[Local operator report]
+    M --> R[Simulated response]
 ```
 
-- Local gateway and explicit authorization boundaries.
-- Deterministic retrieval/context accounting and evaluation comparison.
-- Regression tests, documented implementation scope and known limitations.
+**Independent operator evaluation workflow (runnable offline)**
 
-**[Prototype, architecture and execution notes →](https://github.com/Phenominer/cogniforge)**
+```mermaid
+flowchart LR
+    F[Versioned synthetic fixtures] --> E[Deterministic evaluation]
+    E --> S[(Local SQLite results)]
+    S --> C[Baseline / candidate comparison]
+    C --> R[Static HTML report]
+```
+
+| Example run | Result |
+| --- | --- |
+| Baseline | 2/2 fixture cases pass |
+| Candidate | 1/2 pass; regression blocks eligibility |
+
+The evaluator compares submitted outputs against a versioned dataset and shows changed cases. This is a synthetic fixture demonstration, not a live LLM evaluation or deployment. The gateway and evaluator are not an end-to-end automated model pipeline.
+
+**[Reproduce the evaluation →](https://github.com/Phenominer/cogniforge/blob/main/docs/durable_evaluation.md)** · [Prototype and execution notes](https://github.com/Phenominer/cogniforge)
 
 ---
 
@@ -78,7 +94,9 @@ A student project exploring semantic document retrieval, graph context and retri
 
 | Contribution | Scope | Status |
 | --- | --- | --- |
-| [DevTrack PR #5275](https://github.com/Priyanshu-byte-coder/devtrack/pull/5275) | Offline LLM-summary numerical claim evaluation; regression tests | Open, awaiting review; AI-assisted |
+| [DevTrack PR #5275](https://github.com/Priyanshu-byte-coder/devtrack/pull/5275) | Offline LLM-summary numerical claim evaluation; regression tests | Closed without merge; AI-assisted |
+
+Review highlighted false positives on valid natural-language repository references. The lesson: test both unsupported numerical claims and valid paraphrases before tightening an evaluator.
 
 ## 03 / Technical stack
 
