@@ -6,7 +6,7 @@
 
 </div>
 
-**Technical walkthroughs:** [Vibeesta architecture and engineering pathways](https://github.com/Phenominer/vibeesta-case-study#2-engineering-pathways) · [CogniForge deterministic evaluation demo](https://github.com/Phenominer/cogniforge/blob/main/docs/durable_evaluation.md)
+**Technical walkthroughs:** [Vibeesta architecture and engineering pathways](https://github.com/Phenominer/vibeesta-case-study#2-engineering-pathways) · [CogniForge team and knowledge workflow](https://github.com/Phenominer/cogniforge/blob/main/docs/team-knowledge.md) · [CogniForge deterministic evaluation demo](https://github.com/Phenominer/cogniforge/blob/main/docs/durable_evaluation.md)
 
 ## 01 / Flagship engineering projects
 
@@ -43,9 +43,9 @@ The diagrams intentionally abstract internal paths, rules, schemas and operation
 
 ### CogniForge · Self-hosted AI engineering platform
 
-**Major project in development | Python, FastAPI, SQLite, retrieval, AI evaluation**
+**Project in development | Python, FastAPI, SQLite, LangGraph, Argon2, AI evaluation**
 
-The objective is to help organizations operate AI workflows with control, observability and repeatable evaluation. The public repository is a bounded offline prototype, not a production deployment or completed commercial platform.
+The objective is to help organizations operate AI workflows with control, observability and repeatable evaluation. The public repository is a bounded self-hosted prototype, not a production deployment or completed commercial platform. It includes local team and knowledge workflows, a simulated gateway, and a separate deterministic evaluation path.
 
 **Local gateway (simulated inference)**
 
@@ -56,6 +56,27 @@ flowchart LR
     P --> M[Mock model adapter]
     M --> R[Simulated response]
 ```
+
+**Knowledge engineering and human review (local metadata workflow)**
+
+```mermaid
+flowchart LR
+    D[Discovered field metadata] --> P[Select fields and preview]
+    P --> L[LangGraph grouping and validation]
+    L --> V[Editable entity graph draft]
+    V --> H[Reviewer approval]
+    H --> R[Published knowledge graph]
+```
+
+| Engineering concern | Implemented scope |
+| --- | --- |
+| Identity and permissions | Administrator-defined roles and source-scoped capabilities; Argon2 password hashing |
+| Semantic modeling | Proposed entities and relationships from saved field metadata; review before publication |
+| Optional model enrichment | Explicit metadata approval and preview of the provider request |
+
+Local drafts use metadata, not database records. The graph is a reviewed modeling artifact, not a live GraphRAG pipeline. Production SSO, monetary budget enforcement and live graph retrieval are outside this release.
+
+**[Explore the team and knowledge workflow →](https://github.com/Phenominer/cogniforge/blob/main/docs/team-knowledge.md)**
 
 **Independent operator evaluation workflow (runnable offline)**
 
@@ -106,7 +127,7 @@ Review highlighted false positives on valid natural-language repository referenc
 
 | Domain | Focus |
 | --- | --- |
-| AI engineering | RAG, embeddings, evaluation, model gateways, PyTorch, FAISS |
+| AI engineering | RAG, embeddings, LangGraph, evaluation, model gateways, PyTorch, FAISS |
 | Computer vision | OCR, OpenCV, image preprocessing, edge inference |
 | Backend | REST APIs, asynchronous work, real-time communication, relational databases |
 | Engineering quality | Testing, reproducible benchmarks, CI/CD, failure analysis |
