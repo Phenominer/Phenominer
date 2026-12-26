@@ -85,21 +85,7 @@ The evaluator compares submitted outputs against a versioned dataset and shows c
 
 A private computer-vision analytics project exploring efficient image/video processing and inference. My focus is the engineering of the pipeline, performance measurement and reliable evaluation. Internal implementation and operational specifics are not published.
 
-### DocSphere · Intelligent document retrieval
-
-**Python · FAISS · Neo4j · PyTorch · RAG**
-
-A student project exploring semantic document retrieval, graph context and retrieval optimization. Private implementation.
-
-## 02 / Open-source engineering
-
-| Contribution | Scope | Status |
-| --- | --- | --- |
-| [DevTrack PR #5275](https://github.com/Priyanshu-byte-coder/devtrack/pull/5275) | Offline LLM-summary numerical claim evaluation; regression tests | Closed without merge; AI-assisted |
-
-Review highlighted false positives on valid natural-language repository references. The lesson: test both unsupported numerical claims and valid paraphrases before tightening an evaluator.
-
-## 03 / Technical stack
+## 02 / Technical stack
 
 <div align="center">
 <img src="https://skillicons.dev/icons?i=python,java,js,ts,flutter,nodejs,express,fastapi,postgres,redis,pytorch,opencv,docker,githubactions&theme=dark&perline=7" alt="Technical stack" />
