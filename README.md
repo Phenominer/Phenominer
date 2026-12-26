@@ -20,14 +20,13 @@
 
 **Component-level engineering overview** (conceptual, not production topology):
 
-```mermaid
-flowchart LR
-    A[Flutter client] --> B[Node.js application layer]
-    B --> C[(Data and cache)]
-    B --> D[Async processing]
-    B <--> E[Realtime communication]
-    D --> F[Media and computer vision services]
-```
+**Flutter client → Node.js application layer**
+
+| Connection | Engineering pathway |
+| --- | --- |
+| Application → data and cache | Persistence and responsive reads |
+| Application → async processing → media and CV | Background work and image processing |
+| Application ↔ real-time communication | Live client interactions |
 
 | Layer | Technologies | Engineering focus |
 | --- | --- | --- |
@@ -49,24 +48,11 @@ The objective is to help organizations operate AI workflows with control, observ
 
 **Local gateway (simulated inference)**
 
-```mermaid
-flowchart LR
-    U[Application] --> G[Local gateway]
-    G --> P[Authorization and context checks]
-    P --> M[Mock model adapter]
-    M --> R[Simulated response]
-```
+**Application → Local gateway → Authorization and context checks → Mock model adapter → Simulated response**
 
 **Knowledge engineering and human review (local metadata workflow)**
 
-```mermaid
-flowchart LR
-    D[Discovered field metadata] --> P[Select fields and preview]
-    P --> L[LangGraph grouping and validation]
-    L --> V[Editable entity graph draft]
-    V --> H[Reviewer approval]
-    H --> R[Published knowledge graph]
-```
+**Discovered field metadata → Select fields & preview → LangGraph grouping and validation → Editable entity graph → Reviewer approval → Published knowledge graph**
 
 | Engineering concern | Implemented scope |
 | --- | --- |
@@ -80,13 +66,7 @@ Local drafts use metadata, not database records. The graph is a reviewed modelin
 
 **Independent operator evaluation workflow (runnable offline)**
 
-```mermaid
-flowchart LR
-    F[Versioned synthetic fixtures] --> E[Deterministic evaluation]
-    E --> S[(Local SQLite results)]
-    S --> C[Baseline / candidate comparison]
-    C --> R[Static HTML report]
-```
+**Versioned synthetic fixtures → Deterministic evaluation → Local SQLite results → Baseline/candidate comparison → Static HTML report**
 
 | Example run | Result |
 | --- | --- |
