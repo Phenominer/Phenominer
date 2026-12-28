@@ -6,7 +6,7 @@
 
 </div>
 
-**Technical walkthroughs:** [Vibeesta architecture and engineering pathways](https://github.com/Phenominer/vibeesta-case-study#2-engineering-pathways) · [CogniForge team and knowledge workflow](https://github.com/Phenominer/cogniforge/blob/main/docs/team-knowledge.md) · [CogniForge deterministic evaluation demo](https://github.com/Phenominer/cogniforge/blob/main/docs/durable_evaluation.md)
+**Technical walkthroughs:** [Vibeesta architecture and engineering pathways](https://github.com/Phenominer/vibeesta-case-study#2-engineering-pathways) · [CogniForge team and knowledge workflow](https://github.com/Phenominer/cogniforge/blob/main/docs/team-knowledge.md) · [CogniForge database chat](https://github.com/Phenominer/cogniforge/blob/main/docs/phase-three-database-chat.md) · [CogniForge deterministic evaluation demo](https://github.com/Phenominer/cogniforge/blob/main/docs/durable_evaluation.md)
 
 ## 01 / Flagship engineering projects
 
@@ -42,9 +42,9 @@ The diagrams intentionally abstract internal paths, rules, schemas and operation
 
 ### CogniForge · Self-hosted AI engineering platform
 
-**Project in development | Python, FastAPI, SQLite, LangGraph, Argon2, AI evaluation**
+**Project in development | Python, FastAPI, LangGraph, SQLite, Qdrant, ONNX Runtime, PostgreSQL/MySQL, Argon2**
 
-The objective is to help organizations operate AI workflows with control, observability and repeatable evaluation. The public repository is a bounded self-hosted prototype, not a production deployment or completed commercial platform. It includes local team and knowledge workflows, a simulated gateway, and a separate deterministic evaluation path.
+The objective is to help organizations operate AI workflows with control, observability and repeatable evaluation. The public repository is a bounded self-hosted prototype, not a production deployment or completed commercial platform. It includes local team and knowledge workflows, hybrid graph search, bounded database analytics, a simulated gateway, and a separate deterministic evaluation path.
 
 **Local gateway (simulated inference)**
 
@@ -60,9 +60,25 @@ The objective is to help organizations operate AI workflows with control, observ
 | Semantic modeling | Proposed entities and relationships from saved field metadata; review before publication |
 | Optional model enrichment | Explicit metadata approval and preview of the provider request |
 
-Local drafts use metadata, not database records. The graph is a reviewed modeling artifact, not a live GraphRAG pipeline. Production SSO, monetary budget enforcement and live graph retrieval are outside this release.
+Local drafts use metadata, not database records. The published graph supports a separate, single-source local search pilot; production SSO and monetary budget enforcement remain outside this release.
 
 **[Explore the team and knowledge workflow →](https://github.com/Phenominer/cogniforge/blob/main/docs/team-knowledge.md)**
+
+**Local knowledge retrieval and read-only database chat**
+
+Published, reviewed metadata → CPU embeddings + keyword search → Scoped graph evidence and citations
+
+Question → LangGraph intent and typed plan → Read-only aggregate query → Evidence, table and chart
+
+| Component | Engineering focus |
+| --- | --- |
+| Hybrid retrieval | BGE-small embeddings via ONNX Runtime, embedded Qdrant and SQLite FTS5 |
+| Database intelligence | Bounded analytics and conversational follow-ups; PostgreSQL and MySQL adapters |
+| Data boundaries | Reviewed source scope, separate permissions for live aggregates, optional model planning with explicit approval |
+
+The public prototype documents a live PostgreSQL count and grouped follow-up check; MySQL SQL generation was tested offline. Retrieval is metadata-only; database chat is a separate aggregate path. Neither is unrestricted text-to-SQL or production row-level isolation. External provider use remains optional and subject to approval.
+
+[Hybrid search pilot](https://github.com/Phenominer/cogniforge/blob/main/docs/phase-two-rag.md) · **[Database chat walkthrough](https://github.com/Phenominer/cogniforge/blob/main/docs/phase-three-database-chat.md)** · [LangGraph architecture](https://github.com/Phenominer/cogniforge/blob/main/docs/intelligence-architecture.md)
 
 **Independent operator evaluation workflow (runnable offline)**
 
@@ -99,7 +115,7 @@ A private computer-vision analytics project exploring efficient image/video proc
 | Engineering quality | Testing, reproducible benchmarks, CI/CD, failure analysis |
 | DSA | Java, dynamic programming, graphs, data structures and competitive programming |
 
-## 04 / How I approach engineering
+## 03 / How I approach engineering
 
 **Define the problem → choose the architecture → implement → test → measure → explain the trade-offs.**
 
