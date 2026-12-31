@@ -78,6 +78,8 @@ Question → LangGraph intent and typed plan → Read-only aggregate query → E
 
 The public prototype documents a live PostgreSQL count and grouped follow-up check; MySQL SQL generation was tested offline. Retrieval is metadata-only; database chat is a separate aggregate path. Neither is unrestricted text-to-SQL or production row-level isolation. External provider use remains optional and subject to approval.
 
+**Measured retrieval example:** On the documented 20-question reserved synthetic set, keyword search retrieved 14/24 required entities in the top five, while vector and hybrid search each retrieved 23/24. Hybrid p95 retrieval latency was 12.3 ms on the test CPU, excluding HTTP, cold start and generation. These labels were not independently reviewed; the results are not production benchmarks.
+
 [Hybrid search pilot](https://github.com/Phenominer/cogniforge/blob/main/docs/phase-two-rag.md) · **[Database chat walkthrough](https://github.com/Phenominer/cogniforge/blob/main/docs/phase-three-database-chat.md)** · [LangGraph architecture](https://github.com/Phenominer/cogniforge/blob/main/docs/intelligence-architecture.md)
 
 **Independent operator evaluation workflow (runnable offline)**
