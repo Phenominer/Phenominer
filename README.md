@@ -8,6 +8,8 @@
 
 **Technical walkthroughs:** [Vibeesta architecture and engineering pathways](https://github.com/Phenominer/vibeesta-case-study#2-engineering-pathways) · [CogniForge team and knowledge workflow](https://github.com/Phenominer/cogniforge/blob/main/docs/team-knowledge.md) · [CogniForge database chat](https://github.com/Phenominer/cogniforge/blob/main/docs/phase-three-database-chat.md) · [CogniForge deterministic evaluation demo](https://github.com/Phenominer/cogniforge/blob/main/docs/durable_evaluation.md)
 
+**Open-source contribution:** [Elixpo LixSketch #463](https://github.com/elixpo/sketch.elixpo/pull/463) · Merged Dec 31, 2026. Fixed rotated freehand lasso hit-testing and selection handles; added regression coverage and verified repeated rotation and handle detection at 400% zoom in headless Chrome (see PR test report).
+
 ## 01 / Flagship engineering projects
 
 ### Vibeesta · Released campus social platform
