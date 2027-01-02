@@ -101,19 +101,19 @@ The evaluator compares submitted outputs against a versioned dataset and shows c
 
 ### IBVAP · Computer vision prototype
 
-**Python · OpenCV · PyTorch · image processing · CPU-first inference**
+**Python · OpenCV · image processing · CPU-first inference**
 
 A private computer-vision analytics project exploring efficient image/video processing and inference. My focus is the engineering of the pipeline, performance measurement and reliable evaluation. Internal implementation and operational specifics are not published.
 
 ## 02 / Technical stack
 
 <div align="center">
-<img src="https://skillicons.dev/icons?i=python,java,js,ts,flutter,nodejs,express,fastapi,postgres,redis,pytorch,opencv,docker,githubactions&theme=dark&perline=7" alt="Technical stack" />
+<img src="https://skillicons.dev/icons?i=python,java,js,ts,flutter,nodejs,express,fastapi,postgres,redis,opencv,docker,githubactions&theme=dark&perline=7" alt="Technical stack" />
 </div>
 
 | Domain | Focus |
 | --- | --- |
-| AI engineering | RAG, embeddings, LangGraph, evaluation, model gateways, PyTorch, FAISS |
+| AI engineering | RAG, embeddings, LangGraph, evaluation, model gateways, Qdrant, ONNX Runtime |
 | Computer vision | OCR, OpenCV, image preprocessing, edge inference |
 | Backend | REST APIs, asynchronous work, real-time communication, relational databases |
 | Engineering quality | Testing, reproducible benchmarks, CI/CD, failure analysis |
